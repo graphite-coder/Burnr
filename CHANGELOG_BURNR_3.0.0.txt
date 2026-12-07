@@ -1,0 +1,8 @@
+Burnr 3.0.0 (2026.12.06)
+  - Redesign the three-step main interface with separate stage cards.
+  - Add Burnr 3.0 masthead and clearer step labels.
+  - Increase interface scale and main-window width.
+  - Enlarge device picker and Settings surfaces.
+  - Update version strings and executable metadata.
+  - Retain the original image writing and formatting backend.
+  - Windows build and hardware smoke tests still required.

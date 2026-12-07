@@ -1,0 +1,1099 @@
+========== STATUS ==========
+ M res/Burnr.ico
+ M src/darkmode.c
+ M src/net.c
+ M src/burnr.h
+ M src/burnr.rc
+ M src/ui.h
+?? burnr-ui-audit.txt
+?? configure~
+?? "tatus --short"
+========== DIFF SUMMARY ==========
+warning: in the working copy of 'src/burnr.rc', LF will be replaced by CRLF the next time Git touches it
+ res/Burnr.ico  |  Bin 34494 -> 16958 bytes
+ src/darkmode.c | 2398 ++++++++++++++++++++++++++++----------------------------
+ src/net.c      |    1 +
+ src/burnr.h    |    2 +-
+ src/burnr.rc   |   26 +-
+ src/ui.h       |  236 +++---
+ 6 files changed, 1326 insertions(+), 1337 deletions(-)
+========== RESOURCE ==========
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+#pragma code_page(1252)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_DIALOG DIALOGEX 12, 12, 232, 326
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
+EXSTYLE WS_EX_ACCEPTFILES
+CAPTION "Burnr 0.0.1"
+FONT 9, "Segoe UI Symbol", 400, 0, 0x0
+BEGIN
+    LTEXT           "Drive Properties",IDS_DRIVE_PROPERTIES_TXT,8,6,53,12,NOT WS_GROUP
+    LTEXT           "Device",IDS_DEVICE_TXT,8,21,216,8
+    COMBOBOX        IDC_DEVICE,8,30,196,10,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    PUSHBUTTON      "...",IDC_SAVE,210,30,14,12,BS_FLAT | NOT WS_VISIBLE
+    LTEXT           "Boot selection",IDS_BOOT_SELECTION_TXT,8,43,216,8
+    COMBOBOX        IDC_BOOT_SELECTION,8,52,148,10,CBS_DROPDOWNLIST | CBS_AUTOHSCROLL | WS_VSCROLL | WS_HSCROLL | WS_TABSTOP
+    PUSHBUTTON      "#",IDC_HASH,162,52,10,12,BS_FLAT | NOT WS_VISIBLE
+    CONTROL         "SELECT",IDC_SELECT,"Button", WS_TABSTOP,180,52,45,10
+    LTEXT           "Image option",IDS_IMAGE_OPTION_TXT,8,65,216,8
+    COMBOBOX        IDC_IMAGE_OPTION,8,74,96,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "",IDC_PERSISTENCE_SLIDER,"msctls_trackbar32",TBS_BOTH | TBS_NOTICKS | WS_TABSTOP,125,76,34,8
+    EDITTEXT        IDC_PERSISTENCE_SIZE,160,74,36,12,ES_AUTOHSCROLL | ES_NUMBER
+    COMBOBOX        IDC_PERSISTENCE_UNITS,200,74,24,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Partition scheme",IDS_PARTITION_TYPE_TXT,8,87,96,8
+    COMBOBOX        IDC_PARTITION_TYPE,8,96,96,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Target system",IDS_TARGET_SYSTEM_TXT,128,87,96,8
+    COMBOBOX        IDC_TARGET_SYSTEM,128,96,96,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "?",IDS_CSM_HELP_TXT,226,97,8,15,SS_NOTIFY | NOT WS_VISIBLE
+    CONTROL         "Show advanced drive properties",IDC_ADVANCED_DRIVE_PROPERTIES,
+                    "Button",BS_AUTOCHECKBOX | NOT WS_VISIBLE | WS_TABSTOP,8,109,216,10
+    CONTROL         "List USB Hard Drives",IDC_LIST_USB_HDD,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,119,216,10
+    CONTROL         "Add fixes for old BIOSes (extra partition, align, etc.)",IDC_OLD_BIOS_FIXES,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,129,216,10
+    CONTROL         "Enable runtime UEFI media validation",IDC_UEFI_MEDIA_VALIDATION,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,139,216,10
+    LTEXT           "Format Options",IDS_FORMAT_OPTIONS_TXT,8,152,57,12,NOT WS_GROUP
+    LTEXT           "Volume label",IDS_LABEL_TXT,8,167,216,8
+    EDITTEXT        IDC_LABEL,8,176,216,12,ES_AUTOHSCROLL
+    LTEXT           "File system",IDS_FILE_SYSTEM_TXT,8,189,96,8
+    COMBOBOX        IDC_FILE_SYSTEM,8,198,96,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Cluster size",IDS_CLUSTER_SIZE_TXT,128,189,96,8
+    COMBOBOX        IDC_CLUSTER_SIZE,128,198,96,30,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Show advanced format options",IDC_ADVANCED_FORMAT_OPTIONS,
+                    "Button",BS_AUTOCHECKBOX | NOT WS_VISIBLE | WS_TABSTOP,8,211,216,10
+    CONTROL         "Quick format",IDC_QUICK_FORMAT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,221,216,10
+    CONTROL         "Create extended label and icon files",IDC_EXTENDED_LABEL,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,231,216,10
+    CONTROL         "Check device for bad blocks",IDC_BAD_BLOCKS,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,8,241,112,10
+    COMBOBOX        IDC_NB_PASSES,128,241,96,10,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Status",IDS_STATUS_TXT,8,254,23,9,NOT WS_GROUP
+    CONTROL         "",IDC_PROGRESS,"msctls_progress32",PBS_SMOOTH | WS_BORDER,8,273,216,9
+    PUSHBUTTON      "Multi Toolbar",IDC_ABOUT,8,294,74,10,NOT WS_VISIBLE
+    PUSHBUTTON      "T",IDC_TEST,90,294,12,10,NOT WS_VISIBLE
+    DEFPUSHBUTTON   "START",IDC_START,124,294,45,10
+    PUSHBUTTON      "CLOSE",IDCANCEL,178,294,45,10
+END
+
+IDD_ABOUTBOX DIALOGEX 0, 0, 319, 237
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About Burnr"
+FONT 9, "Segoe UI Symbol", 400, 0, 0x0
+BEGIN
+    ICON            IDI_ICON,IDC_ABOUT_ICON,11,8,20,20
+    CONTROL         "",IDC_ABOUT_BLURB,"RichEdit20W",0x884,45,7,268,107
+    CONTROL         "",IDC_ABOUT_COPYRIGHTS,"RichEdit20W",WS_VSCROLL | WS_TABSTOP | 0x804,46,115,267,91,WS_EX_STATICEDGE
+    PUSHBUTTON      "License",IDC_ABOUT_LICENSE,46,216,50,12,WS_GROUP
+    DEFPUSHBUTTON   "OK",IDOK,253,216,50,12,WS_GROUP
+END
+
+IDD_HASH DIALOGEX 0, 0, 301, 110
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Checksums"
+FONT 9, "Segoe UI Symbol", 400, 0, 0x0
+BEGIN
+    LTEXT           "MD5:",IDC_STATIC,9,10,18,8
+    EDITTEXT        IDC_MD5,40,9,197,12,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "SHA1:",IDC_STATIC,9,26,20,8
+    EDITTEXT        IDC_SHA1,40,25,197,12,ES_AUTOHSCROLL | ES_READONLY
+    LTEXT           "SHA256:",IDC_STATIC,9,42,27,8
+    EDITTEXT        IDC_SHA256,40,41,197,22,ES_MULTILINE | ES_READONLY
+    DEFPUSHBUTTON   "OK",IDOK,243,86,50,12,WS_GROUP
+    LTEXT           "SHA512:",IDC_STATIC,9,69,27,8
+    EDITTEXT        IDC_SHA512,40,67,197,35,ES_MULTILINE | ES_READONLY
+END
+
+IDD_LICENSE DIALOGEX 0, 0, 335, 213
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Burnr License"
+FONT 9, "Segoe UI Symbol", 400, 0, 0x0
+BEGIN
+    DEFPUSHBUTTON   "Close",IDCANCEL,278,192,50,12
+    EDITTEXT        IDC_LICENSE_TEXT,7,7,321,176,ES_MULTILINE | ES_READONLY | WS_VSCROLL
+END
+
+IDD_LOG DIALOGEX 0, 0, 366, 326
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Log"
+FONT 9, "Segoe UI Symbol", 400, 0, 0x0
+BEGIN
+    EDITTEXT        IDC_LOG_EDIT,0,0,366,296,ES_MULTILINE | ES_READONLY | NOT WS_BORDER | WS_VSCROLL,WS_EX_CLIENTEDGE
+    PUSHBUTTON      "Clear",IDC_LOG_CLEAR,192,305,50,12
+    PUSHBUTTON      "Save",IDC_LOG_SAVE,249,305,50,12
+    DEFPUSHBUTTON   "Close",IDCANCEL,306,305,50,12
+END
+
+IDD_NOTIFICATION DIALOGEX 0, 0, 263, 73
+STYLE DS_SETFONT | DS_NOFAILCREATE | DS_CENTER | WS_POPUP | WS_VISIBLE | WS_CAPTION | WS_THICKFRAME
+CAPTION "Burnr"
+FONT 9, "Segoe UI Symbol", 400, 0, 0x0
+BEGIN
+    LTEXT           "",IDC_NOTIFICATION_LINE,0,0,263,35
+    LTEXT           "",IDC_STATIC,0,0,263,34
+    ICON            OCR_UP,IDC_NOTIFICATION_ICON,6,6,20,20
+    LTEXT           "Message",IDC_NOTIFICATION_TEXT,35,6,219,20
+    DEFPUSHBUTTON   "No",IDNO,205,53,50,14
+    PUSHBUTTON      "More information",IDC_MORE_INFO,8,53,76,14,NOT WS_VISIBLE
+    PUSHBUTTON      "Yes",IDYES,148,53,50,14,NOT WS_VISIBLE
+========== UI DATA ==========
+/*
+ * Burnr: The Reliable USB Formatting Utility
+ * UI element lists
+ * Copyright © 2018-2024 Pete Batard <pete@akeo.ie>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#include <windows.h>
+#include "resource.h"
+
+#pragma once
+
+// GUIDs needed to set a control's accessibility props
+#if defined(_MSC_VER)
+const GUID DECLSPEC_SELECTANY CLSID_AccPropServices =
+	{ 0xb5f8350b, 0x0548, 0x48b1, { 0xa6, 0xee, 0x88, 0xbd, 0x00, 0xb4, 0xa5, 0xe7 } };
+#endif
+const GUID DECLSPEC_SELECTANY Name_Property_GUID =
+	{ 0xc3a6921b, 0x4a99, 0x44f1, { 0xbc, 0xa6, 0x61, 0x18, 0x70, 0x52, 0xc4, 0x31 } };
+const GUID DECLSPEC_SELECTANY HelpText_Property_GUID =
+	{ 0x08555685, 0x0977, 0x45c7, { 0xa7, 0xa6, 0xab, 0xaf, 0x56, 0x84, 0x12, 0x1a } };
+
+static int section_control_ids[] = {
+	IDS_DRIVE_PROPERTIES_TXT,
+	IDS_FORMAT_OPTIONS_TXT,
+	IDS_STATUS_TXT
+};
+
+static int section_vpos[ARRAYSIZE(section_control_ids)];
+
+static int image_option_move_ids[] = {
+	IDS_PARTITION_TYPE_TXT,
+	IDC_PARTITION_TYPE,
+	IDS_TARGET_SYSTEM_TXT,
+	IDC_TARGET_SYSTEM,
+	IDS_CSM_HELP_TXT,
+	IDC_ADVANCED_DEVICE_TOOLBAR,
+	IDC_LIST_USB_HDD,
+	IDC_OLD_BIOS_FIXES,
+	IDC_UEFI_MEDIA_VALIDATION,
+	IDS_FORMAT_OPTIONS_TXT,
+	IDS_LABEL_TXT,
+	IDC_LABEL,
+	IDS_FILE_SYSTEM_TXT,
+	IDC_FILE_SYSTEM,
+	IDS_CLUSTER_SIZE_TXT,
+	IDC_CLUSTER_SIZE,
+	IDC_ADVANCED_FORMAT_TOOLBAR,
+	IDC_QUICK_FORMAT,
+	IDC_BAD_BLOCKS,
+	IDC_NB_PASSES,
+	IDC_EXTENDED_LABEL,
+	IDS_STATUS_TXT,
+	IDC_PROGRESS,
+	IDC_ABOUT,
+	IDC_LOG,
+	IDC_MULTI_TOOLBAR,
+	IDC_TEST,
+	IDC_START,
+	IDCANCEL,
+	IDC_STATUS,
+	IDC_STATUS_TOOLBAR,
+};
+
+static int image_option_toggle_ids[][2] = {
+	{ IDS_IMAGE_OPTION_TXT, 0x03 },
+	{ IDC_IMAGE_OPTION, 0x01 },
+	{ IDC_PERSISTENCE_SLIDER, 0x02 },
+	{ IDC_PERSISTENCE_SIZE, 0x02 },
+	{ IDC_PERSISTENCE_UNITS, 0x02 }
+};
+
+static int advanced_device_move_ids[] = {
+	IDC_LIST_USB_HDD,
+	IDC_OLD_BIOS_FIXES,
+	IDC_UEFI_MEDIA_VALIDATION,
+	IDS_FORMAT_OPTIONS_TXT,
+	IDS_LABEL_TXT,
+	IDC_LABEL,
+	IDS_FILE_SYSTEM_TXT,
+	IDC_FILE_SYSTEM,
+	IDS_CLUSTER_SIZE_TXT,
+	IDC_CLUSTER_SIZE,
+	IDC_ADVANCED_FORMAT_TOOLBAR,
+	IDC_QUICK_FORMAT,
+	IDC_BAD_BLOCKS,
+	IDC_NB_PASSES,
+	IDC_EXTENDED_LABEL,
+	IDS_STATUS_TXT,
+	IDC_PROGRESS,
+	IDC_ABOUT,
+	IDC_LOG,
+	IDC_MULTI_TOOLBAR,
+	IDC_TEST,
+	IDC_START,
+	IDCANCEL,
+	IDC_STATUS,
+	IDC_STATUS_TOOLBAR,
+};
+
+static int advanced_device_toggle_ids[] = {
+	IDC_SAVE_TOOLBAR,
+	IDC_LIST_USB_HDD,
+	IDC_OLD_BIOS_FIXES,
+	IDC_UEFI_MEDIA_VALIDATION,
+};
+
+static int advanced_format_move_ids[] = {
+	IDS_STATUS_TXT,
+	IDC_PROGRESS,
+	IDC_ABOUT,
+	IDC_LOG,
+	IDC_MULTI_TOOLBAR,
+	IDC_TEST,
+	IDC_START,
+	IDCANCEL,
+	IDC_STATUS,
+	IDC_STATUS_TOOLBAR,
+};
+
+static int advanced_format_toggle_ids[] = {
+	IDC_QUICK_FORMAT,
+	IDC_BAD_BLOCKS,
+	IDC_NB_PASSES,
+	IDC_EXTENDED_LABEL,
+};
+
+static int main_button_ids[] = {
+	IDC_SELECT,
+	IDC_START,
+	IDCANCEL,
+};
+
+static int full_width_controls[] = {
+	IDS_DEVICE_TXT,
+	IDS_BOOT_SELECTION_TXT,
+	IDS_IMAGE_OPTION_TXT,
+	IDC_IMAGE_OPTION,
+	IDS_LABEL_TXT,
+	IDC_LABEL,
+	IDC_ADVANCED_DRIVE_PROPERTIES,
+	IDC_LIST_USB_HDD,
+	IDC_OLD_BIOS_FIXES,
+	IDC_UEFI_MEDIA_VALIDATION,
+	IDC_ADVANCED_FORMAT_OPTIONS,
+	IDC_QUICK_FORMAT,
+	IDC_EXTENDED_LABEL,
+	IDC_PROGRESS,
+};
+
+static int full_width_checkboxes[] = {
+	IDC_LIST_USB_HDD,
+	IDC_OLD_BIOS_FIXES,
+	IDC_UEFI_MEDIA_VALIDATION,
+	IDC_QUICK_FORMAT,
+	IDC_EXTENDED_LABEL,
+};
+
+static int half_width_ids[] = {
+	IDC_BAD_BLOCKS,
+	IDS_PARTITION_TYPE_TXT,
+	IDC_PARTITION_TYPE,
+	IDC_FILE_SYSTEM,
+	IDS_TARGET_SYSTEM_TXT,
+	IDC_TARGET_SYSTEM,
+	IDS_CLUSTER_SIZE_TXT,
+	IDC_CLUSTER_SIZE,
+	IDC_NB_PASSES,
+========== UI GLOBALS ==========
+/*
+ * Burnr: The Reliable USB Formatting Utility
+ * UI-related function calls
+ * Copyright © 2018-2024 Pete Batard <pete@akeo.ie>
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+ /* Memory leaks detection - define _CRTDBG_MAP_ALLOC as preprocessor macro */
+#ifdef _CRTDBG_MAP_ALLOC
+#include <stdlib.h>
+#include <crtdbg.h>
+#endif
+
+#include <windows.h>
+#include <windowsx.h>
+#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <oleacc.h>
+#include <winioctl.h>
+#include <assert.h>
+
+#include "burnr.h"
+#include "drive.h"
+#include "missing.h"
+#include "resource.h"
+#include "darkmode.h"
+#include "msapi_utf8.h"
+#include "localization.h"
+
+#include "ui.h"
+#include "ui_data.h"
+
+UINT_PTR UM_LANGUAGE_MENU_MAX = UM_LANGUAGE_MENU;
+HIMAGELIST hUpImageList, hDownImageList;
+extern BOOL use_vds, appstore_version;
+extern int imop_win_sel;
+extern char *unattend_xml_path, *archive_path;
+int update_progress_type = UPT_PERCENT;
+int advanced_device_section_height, advanced_format_section_height;
+// (empty) check box width, (empty) drop down width, button height (for and without dropdown match)
+int cbw, ddw, ddbh = 0, bh = 0;
+// Row Height, DropDown Height, Main button width, half dropdown width, full dropdown width
+static int rh, ddh, bw, hw, fw;
+// See GetFullWidth() for details on how these values are used
+static int sw, mw, bsw, sbw, ssw, tw, dbw;
+static WNDPROC progress_original_proc = NULL;
+static wchar_t wtbtext[2][128];
+static IAccPropServices* pfaps = NULL;
+
+/*
+ * The following is used to allocate slots within the progress bar
+ * 0 means unused (no operation or no progress allocated to it)
+ * +n means allocate exactly n bars (n percent of the progress bar)
+ * -n means allocate a weighted slot of n from all remaining
+ *    bars. E.g. if 80 slots remain and the sum of all negative entries
+ *    is 10, -4 will allocate 4/10*80 = 32 bars (32%) for OP progress
+ */
+static int nb_slots[OP_MAX];
+static float slot_end[OP_MAX+1];	// shifted +1 so that we can subtract 1 to OP indexes
+static float previous_end;
+
+void SetAccessibleName(HWND hCtrl, const char* name)
+{
+	const MSAAPROPID props[] = { Name_Property_GUID };
+	wchar_t* wname = utf8_to_wchar(name);
+
+	SetWindowTextW(hCtrl, wname);
+	if (pfaps == NULL)
+		IGNORE_RETVAL(CoCreateInstance(&CLSID_AccPropServices, NULL, CLSCTX_INPROC, &IID_IAccPropServices, (LPVOID)&pfaps));
+	if (pfaps != NULL) {
+		IAccPropServices_ClearHwndProps(pfaps, hCtrl, OBJID_CLIENT, CHILDID_SELF, props, ARRAYSIZE(props));
+		IAccPropServices_SetHwndPropStr(pfaps, hCtrl, OBJID_CLIENT, CHILDID_SELF, Name_Property_GUID, wname);
+	}
+	free(wname);
+}
+
+// Set the combo selection according to the data
+void SetComboEntry(HWND hDlg, int data)
+{
+	int i, nb_entries = ComboBox_GetCount(hDlg);
+
+	if (nb_entries <= 0)
+		return;
+	for (i = 0; i < nb_entries; i++) {
+		if (ComboBox_GetItemData(hDlg, i) == data) {
+			IGNORE_RETVAL(ComboBox_SetCurSel(hDlg, i));
+			return;
+		}
+	}
+	if (i == nb_entries)
+		IGNORE_RETVAL(ComboBox_SetCurSel(hDlg, 0));
+}
+
+// Move a control along the Y axis
+static __inline void MoveCtrlY(HWND hDlg, int nID, int vertical_shift) {
+	ResizeMoveCtrl(hDlg, GetDlgItem(hDlg, nID), 0, vertical_shift, 0, 0, 1.0f);
+}
+
+// https://stackoverflow.com/a/20926332/1069307
+// https://msdn.microsoft.com/en-us/library/windows/desktop/bb226818.aspx
+void GetBasicControlsWidth(HWND hDlg)
+{
+	int checkbox_internal_spacing = 12, dropdown_internal_spacing = 15;
+	RECT rc = { 0, 0, 4, 8 };
+	SIZE sz;
+
+	// Compute base unit sizes since GetDialogBaseUnits() returns garbage data.
+	// See http://support.microsoft.com/kb/125681
+	MapDialogRect(hDlg, &rc);
+	sz.cx = rc.right;
+	sz.cy = rc.bottom;
+
+	// TODO: figure out the specifics of each Windows version
+	if (WindowsVersion.Version >= WINDOWS_10) {
+		checkbox_internal_spacing = 10;
+		dropdown_internal_spacing = 13;
+	}
+========== UI LAYOUT ==========
+*                             |     bw     | ssw |     bw     |
+*/
+void GetFullWidth(HWND hDlg)
+{
+	RECT rc;
+	int i;
+
+	// Get the dialog border width
+	GetWindowRect(hDlg, &rc);
+	dbw = rc.right - rc.left;
+	GetClientRect(hDlg, &rc);
+	dbw -= rc.right - rc.left;
+
+	// Compute the minimum size needed for the Boot Selection dropdown
+	GetWindowRect(GetDlgItem(hDlg, IDC_BOOT_SELECTION), &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+
+	bsw = max(rc.right - rc.left, GetTextSize(hBootType, lmprintf(MSG_279)).cx + ddw);
+	bsw = max(bsw, GetTextSize(hBootType, lmprintf(MSG_281, lmprintf(MSG_280))).cx + ddw);
+
+	// Initialize full width to the UI's default size
+	GetWindowRect(GetDlgItem(hDlg, IDS_DEVICE_TXT), &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	fw = rc.right - rc.left - ddw;
+
+	// Go through the Image Options for Windows To Go
+	fw = max(fw, GetTextSize(hImageOption, lmprintf(MSG_117)).cx);
+	fw = max(fw, GetTextSize(hImageOption, lmprintf(MSG_118)).cx);
+
+	// Now deal with full length checkbox lines
+	for (i = 0; i<ARRAYSIZE(full_width_checkboxes); i++)
+		fw = max(fw, GetTextWidth(hDlg, full_width_checkboxes[i]));
+
+	// All of the above is for text only, so we need to add dd space
+	fw += ddw;
+
+	// Our min also needs to be longer than 2 half length dropdowns + spacer
+	fw = max(fw, 2 * hw + sw);
+
+	// Now that we have our minimum full width, adjust the button width if needed
+	// Adjust according to min full width
+	bw = max(bw, (fw - 2 * ssw - sw) / 4);
+	// Adjust according to min boot selection width
+	bw = max(bw, (bsw + sbw - sw) / 3);
+
+	// Adjust according to min half width
+	bw = max(bw, (hw / 2) - ssw);
+
+	// Now that our button width is set, we can adjust the rest
+	hw = max(hw, 2 * bw + ssw);
+	fw = max(fw, 2 * hw + sw);
+
+	bsw = max(bsw, fw - bw - 2 * ssw - sbw);
+
+	// TODO: Also pick a few choice messages from info/status
+}
+
+void PositionMainControls(HWND hDlg)
+{
+	RECT rc;
+	HWND hCtrl, hPrevCtrl;
+	SIZE sz;
+	DWORD padding;
+	int i, x, button_fudge = 2;
+
+	// Start by resizing the whole dialog
+	GetWindowRect(hDlg, &rc);
+	// Don't forget to add the dialog border width, since we resize the whole dialog
+	SetWindowPos(hDlg, NULL, -1, -1, fw + 2 * mw + dbw, rc.bottom - rc.top, SWP_NOMOVE | SWP_NOZORDER);
+
+	// Resize the height of the label, persistence size and progress bar to the height of standard dropdowns
+	hCtrl = GetDlgItem(hDlg, IDC_DEVICE);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	ddh = rc.bottom - rc.top;
+	ddbh = ddh + button_fudge;
+	bh = max(bh, ddbh);
+	hCtrl = GetDlgItem(hDlg, IDC_LABEL);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	SetWindowPos(hCtrl, hAdvancedFormatToolbar, rc.left, rc.top, rc.right - rc.left, ddh, SWP_NOZORDER);
+	hCtrl = GetDlgItem(hDlg, IDC_PERSISTENCE_SIZE);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	SetWindowPos(hCtrl, GetDlgItem(hDlg, IDC_PERSISTENCE_SLIDER), rc.left, rc.top, rc.right - rc.left, ddh, SWP_NOZORDER);
+	GetWindowRect(hProgress, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	SetWindowPos(hProgress, hNBPasses, rc.left, rc.top, rc.right - rc.left, ddh, SWP_NOZORDER);
+
+	// Get the height of a typical row
+	hCtrl = GetDlgItem(hDlg, IDS_BOOT_SELECTION_TXT);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	rh = rc.top;
+	hCtrl = GetDlgItem(hDlg, IDS_DEVICE_TXT);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	rh -= rc.top;
+
+	// Get the height of the advanced options
+	hCtrl = GetDlgItem(hDlg, IDC_LIST_USB_HDD);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	advanced_device_section_height = rc.top;
+	hCtrl = GetDlgItem(hDlg, IDC_UEFI_MEDIA_VALIDATION);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	advanced_device_section_height = rc.bottom - advanced_device_section_height;
+
+	hCtrl = GetDlgItem(hDlg, IDC_QUICK_FORMAT);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	advanced_format_section_height = rc.top;
+	hCtrl = GetDlgItem(hDlg, IDC_BAD_BLOCKS);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	advanced_format_section_height = rc.bottom - advanced_format_section_height;
+
+	// Get the vertical position of the sections text
+	hCtrl = GetDlgItem(hDlg, IDS_DRIVE_PROPERTIES_TXT);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	sz = GetTextSize(hCtrl, NULL);
+	section_vpos[0] = rc.top + 2 * sz.cy / 3;
+	hCtrl = GetDlgItem(hDlg, IDS_FORMAT_OPTIONS_TXT);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	sz = GetTextSize(hCtrl, NULL);
+	section_vpos[1] = rc.top + 2 * sz.cy / 3;
+	hCtrl = GetDlgItem(hDlg, IDS_STATUS_TXT);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	sz = GetTextSize(hCtrl, NULL);
+	section_vpos[2] = rc.top + 2 * sz.cy / 3;
+
+	// Seriously, who designed this bullshit API call where you pass a SIZE
+	// struct but can only retrieve one of cx or cy at a time?!?
+	SendMessage(hMultiToolbar, TB_GETIDEALSIZE, (WPARAM)FALSE, (LPARAM)&sz);
+	GetWindowRect(GetDlgItem(hDlg, IDC_ABOUT), &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	SetWindowPos(hMultiToolbar, hProgress, rc.left, rc.top, sz.cx, ddbh, 0);
+
+	// Reposition the main buttons
+	for (i = 0; i < ARRAYSIZE(main_button_ids); i++) {
+		hCtrl = GetDlgItem(hDlg, main_button_ids[i]);
+		GetWindowRect(hCtrl, &rc);
+		MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+		x = mw + fw - bw;
+		if (i % 2 == 1)
+			x -= bw + ssw;
+		hPrevCtrl = GetNextWindow(hCtrl, GW_HWNDPREV);
+		SetWindowPos(hCtrl, hPrevCtrl, x, rc.top, bw, ddbh, 0);
+	}
+
+	// Reposition the Save button
+	hCtrl = GetDlgItem(hDlg, IDC_SAVE);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	SendMessage(hSaveToolbar, TB_GETIDEALSIZE, (WPARAM)FALSE, (LPARAM)&sz);
+	SendMessage(hSaveToolbar, TB_SETBUTTONSIZE, 0, MAKELPARAM(sz.cx, ddbh));
+	// Microsoft, how I loathe thee!!!
+	padding = (DWORD)SendMessage(hSaveToolbar, TB_GETPADDING, 0, 0);
+	sz.cx = padding & 0xFFFF;
+	sz.cy = padding >> 16;
+	SendMessage(hSaveToolbar, TB_SETPADDING, 0, MAKELPARAM(sz.cx + 3, sz.cy + 2));
+	SetWindowPos(hSaveToolbar, hDeviceList, mw + fw - sbw, rc.top, sbw, ddbh, 0);
+
+	// Reposition the Hash button
+	hCtrl = GetDlgItem(hDlg, IDC_HASH);
+	GetWindowRect(hCtrl, &rc);
+	MapWindowPoints(NULL, hDlg, (POINT*)&rc, 2);
+	SendMessage(hHashToolbar, TB_GETIDEALSIZE, (WPARAM)FALSE, (LPARAM)&sz);
+	SendMessage(hHashToolbar, TB_SETBUTTONSIZE, 0, MAKELPARAM(sz.cx, ddbh));
+	padding = (DWORD)SendMessage(hHashToolbar, TB_GETPADDING, 0, 0);
+	sz.cx = padding & 0xFFFF;
+	sz.cy = padding >> 16;
+	SendMessage(hHashToolbar, TB_SETPADDING, 0, MAKELPARAM(sz.cx + 3, sz.cy + 2));
+	SetWindowPos(hHashToolbar, hBootType, mw + bsw + ssw, rc.top, sbw, ddbh, 0);
+
+	// Reposition the Persistence slider and resize it to the boot selection width
+	hCtrl = GetDlgItem(hDlg, IDC_PERSISTENCE_SLIDER);
+========== ADVANCED OPTIONS ==========
+		SetWindowPos(hCtrl, NULL, rc.left, rc.top, sz.cx, sz.cy, SWP_NOZORDER);
+	}
+}
+
+// Toggle "advanced" options
+void ToggleAdvancedDeviceOptions(BOOL enable)
+{
+	RECT rc;
+	SIZE sz;
+	TBBUTTONINFO button_info;
+	int i, shift = advanced_device_section_height;
+
+	if (!enable)
+		shift = -shift;
+	section_vpos[1] += shift;
+	section_vpos[2] += shift;
+
+	// Toggle the Hide/Show toolbar text
+	utf8_to_wchar_no_alloc(lmprintf((enable) ? MSG_122 : MSG_121, lmprintf(MSG_119)), wtbtext[0], ARRAYSIZE(wtbtext[0]));
+	button_info.cbSize = sizeof(button_info);
+	button_info.dwMask = TBIF_TEXT;
+	button_info.pszText = wtbtext[0];
+	SendMessage(hAdvancedDeviceToolbar, TB_SETBUTTONINFO, (WPARAM)IDC_ADVANCED_DRIVE_PROPERTIES, (LPARAM)&button_info);
+	SendMessage(hAdvancedDeviceToolbar, TB_SETIMAGELIST, (WPARAM)0, (LPARAM)((enable) ? hUpImageList : hDownImageList));
+	GetWindowRect(hAdvancedDeviceToolbar, &rc);
+	MapWindowPoints(NULL, hMainDialog, (POINT*)&rc, 2);
+	SendMessage(hAdvancedDeviceToolbar, TB_GETIDEALSIZE, (WPARAM)FALSE, (LPARAM)&sz);
+	// TB_GETIDEALSIZE may act up and report negative values
+	if (sz.cx < 16)
+		sz.cx = fw;
+	SetWindowPos(hAdvancedDeviceToolbar, hTargetSystem, rc.left, rc.top, sz.cx, rc.bottom - rc.top, 0);
+
+	// Move the controls up or down
+	for (i = 0; i<ARRAYSIZE(advanced_device_move_ids); i++)
+		MoveCtrlY(hMainDialog, advanced_device_move_ids[i], shift);
+
+	// Hide or show the various advanced options
+	for (i = 0; i<ARRAYSIZE(advanced_device_toggle_ids); i++)
+		ShowWindow(GetDlgItem(hMainDialog, advanced_device_toggle_ids[i]), enable ? SW_SHOW : SW_HIDE);
+
+	GetWindowRect(hDeviceList, &rc);
+	MapWindowPoints(NULL, hMainDialog, (POINT*)&rc, 2);
+	SetWindowPos(hDeviceList, GetDlgItem(hMainDialog, IDS_DEVICE_TXT), rc.left, rc.top, enable ? fw - ssw - sbw : fw, rc.bottom - rc.top, 0);
+
+	// Resize the main dialog and log window
+	ResizeDialogs(shift);
+
+	// Never hurts to force Windows' hand
+	InvalidateRect(hMainDialog, NULL, TRUE);
+}
+
+void ToggleAdvancedFormatOptions(BOOL enable)
+{
+	RECT rc;
+	SIZE sz;
+	TBBUTTONINFO button_info;
+	int i, shift = advanced_format_section_height;
+
+	if (!enable)
+		shift = -shift;
+	section_vpos[2] += shift;
+
+	// Toggle the Hide/Show toolbar text
+	utf8_to_wchar_no_alloc(lmprintf((enable) ? MSG_122 : MSG_121, lmprintf(MSG_120)), wtbtext[1], ARRAYSIZE(wtbtext[0]));
+	button_info.cbSize = sizeof(button_info);
+	button_info.dwMask = TBIF_TEXT;
+	button_info.pszText = wtbtext[1];
+	SendMessage(hAdvancedFormatToolbar, TB_SETBUTTONINFO, (WPARAM)IDC_ADVANCED_FORMAT_OPTIONS, (LPARAM)&button_info);
+	SendMessage(hAdvancedFormatToolbar, TB_SETIMAGELIST, (WPARAM)0, (LPARAM)((enable) ? hUpImageList : hDownImageList));
+	GetWindowRect(hAdvancedFormatToolbar, &rc);
+	MapWindowPoints(NULL, hMainDialog, (POINT*)&rc, 2);
+	SendMessage(hAdvancedFormatToolbar, TB_GETIDEALSIZE, (WPARAM)FALSE, (LPARAM)&sz);
+	if (sz.cx < 16)
+		sz.cx = fw;
+	SetWindowPos(hAdvancedFormatToolbar, hClusterSize, rc.left, rc.top, sz.cx, rc.bottom - rc.top, 0);
+
+	// Move the controls up or down
+	for (i = 0; i<ARRAYSIZE(advanced_format_move_ids); i++)
+		MoveCtrlY(hMainDialog, advanced_format_move_ids[i], shift);
+
+	// Hide or show the various advanced options
+	for (i = 0; i<ARRAYSIZE(advanced_format_toggle_ids); i++)
+		ShowWindow(GetDlgItem(hMainDialog, advanced_format_toggle_ids[i]), enable ? SW_SHOW : SW_HIDE);
+
+	// Resize the main dialog and log window
+	ResizeDialogs(shift);
+
+	// Never hurts to force Windows' hand
+	InvalidateRect(hMainDialog, NULL, TRUE);
+}
+
+========== PAINT ==========
+	MapWindowPoints(NULL, hMainDialog, (POINT*)&rc, 2);
+	hDC = GetDC(hBootType);
+	hFont = (HFONT)SendMessageA(hBootType, WM_GETFONT, 0, 0);
+	SelectObject(hDC, hFont);
+	GetTextExtentPointU(hDC, short_image_path, &sz);
+	safe_release_dc(hBootType, hDC);
+	SendMessage(hBootType, CB_SETDROPPEDWIDTH, (WPARAM)max(sz.cx + 10, rc.right - rc.left), (LPARAM)0);
+}
+
+// Create the horizontal section lines
+void OnPaint(HDC hdc)
+{
+	int i;
+	COLORREF cp = is_darkmode_enabled ? DARKMODE_NORMAL_CONTROL_EDGE_COLOR : GetSysColor(COLOR_WINDOWTEXT);
+	HPEN hp = CreatePen(0, (fScale < 1.5f) ? 2 : 3, cp);
+	HPEN hop = (HPEN)SelectObject(hdc, hp);
+	for (i = 0; i < ARRAYSIZE(section_vpos); i++) {
+		MoveToEx(hdc, mw + 10, section_vpos[i], NULL);
+		LineTo(hdc, mw + fw, section_vpos[i]);
+	}
+	SelectObject(hdc, hop);
+	DeleteObject(hp);
+}
+========== INITIALIZATION ==========
+		buf = (char*)GetResource(hMainInstance, resource[i], _RT_RCDATA, "ldlinux_sys", &len, TRUE);
+		if (buf == NULL) {
+			uprintf("WARNING: could not read embedded Syslinux v%d version", i + 4);
+		} else {
+			embedded_sl_version[i] = GetSyslinuxVersion(buf, len, &ext);
+			static_sprintf(embedded_sl_version_str[i], "%d.%02d", SL_MAJOR(embedded_sl_version[i]), SL_MINOR(embedded_sl_version[i]));
+			static_strcpy(embedded_sl_version_ext[i], ext);
+			free(buf);
+		}
+	}
+	uprintf("Windows version: %s", WindowsVersion.VersionStr);
+	uprintf("Syslinux versions: %s%s, %s%s", embedded_sl_version_str[0], embedded_sl_version_ext[0],
+		embedded_sl_version_str[1], embedded_sl_version_ext[1]);
+	uprintf("Grub versions: %s, %s", GRUB4DOS_VERSION, GRUB2_PACKAGE_VERSION);
+	uprintf("System locale ID: 0x%04X (%s)", GetUserDefaultUILanguage(), ToLocaleName(GetUserDefaultUILanguage()));
+	ubflush();
+	if (selected_locale->ctrl_id & LOC_NEEDS_UPDATE) {
+		uprintf("NOTE: The %s translation requires an update, but the current translator hasn't submitted "
+			"one. Because of this, some messages will only be displayed in English.", selected_locale->txt[1]);
+		uprintf("If you think you can help update this translation, please e-mail the author of this application");
+	}
+	// Detect and report system limitations
+	if (ReadRegistryKeyBool(HKEY_LOCAL_MACHINE, "SYSTEM\\CurrentControlSet\\Policies\\Microsoft\\FVE"))
+		uprintf("WARNING: This system has a policy set to prevent write access to FIXED drives not using BitLocker");
+	if (ReadRegistryKeyBool(HKEY_LOCAL_MACHINE, "SYSTEM\\CurrentControlSet\\Control\\StorageDevicePolicies\\WriteProtect"))
+		uprintf("WARNING: This system has a policy set to prevent write access to storage devices");
+	if (!is_vds_available)
+		uprintf("Notice: Windows VDS is unavailable");
+
+	CreateTaskbarList();
+	SetTaskbarProgressState(TASKBAR_NORMAL);
+
+	// Use maximum granularity for the progress bar
+	SendMessage(hProgress, PBM_SETRANGE, 0, (MAX_PROGRESS<<16) & 0xFFFF0000);
+
+	// Fill up the passes
+	for (i = 1; i <= 5; i++) {
+		msg = (i == 1) ? lmprintf(MSG_034, 1) : lmprintf(MSG_035, (i == 2) ? 2 : 4, (i == 2) ? "" : lmprintf(MSG_087, flash_type[i - 3]));
+		IGNORE_RETVAL(ComboBox_AddStringU(hNBPasses, msg));
+	}
+	IGNORE_RETVAL(ComboBox_SetCurSel(hNBPasses, 0));
+	SetPassesTooltip();
+
+	// Fill up the boot options dropdown
+	SetBootOptions();
+
+	// Create the string arrays
+	StrArrayCreate(&BlockingProcessList, 16);
+	StrArrayCreate(&ImageList, 16);
+	StrArrayCreate(&modified_files, 8);
+	// Set various checkboxes
+	CheckDlgButton(hDlg, IDC_QUICK_FORMAT, BST_CHECKED);
+	CheckDlgButton(hDlg, IDC_EXTENDED_LABEL, BST_CHECKED);
+
+	CreateAdditionalControls(hDlg);
+	SetSectionHeaders(hDlg, &hSectionHeaderFont);
+	PositionMainControls(hDlg);
+	AdjustForLowDPI(hDlg);
+	// Because we created the log dialog before we computed our sizes, we need to send a custom message
+	SendMessage(hLogDialog, UM_RESIZE_BUTTONS, 0, 0);
+	// Limit the amount of characters for the Persistence size field
+	SendMessage(GetDlgItem(hDlg, IDC_PERSISTENCE_SIZE), EM_LIMITTEXT, 7, 0);
+	// Create the status line and initialize the taskbar icon for progress overlay
+	CreateStatusBar(&hInfoFont);
+
+	// Set the various tooltips
+	CreateTooltip(hFileSystem, lmprintf(MSG_157), -1);
+	CreateTooltip(hClusterSize, lmprintf(MSG_158), -1);
+	CreateTooltip(hLabel, lmprintf(MSG_159), -1);
+	CreateTooltip(hAdvancedDeviceToolbar, lmprintf(MSG_160), -1);
+	CreateTooltip(hAdvancedFormatToolbar, lmprintf(MSG_160), -1);
+	CreateTooltip(GetDlgItem(hDlg, IDC_BAD_BLOCKS), lmprintf(MSG_161), -1);
+	CreateTooltip(GetDlgItem(hDlg, IDC_QUICK_FORMAT), lmprintf(MSG_162), -1);
+	CreateTooltip(hBootType, lmprintf(MSG_164), -1);
+	CreateTooltip(hSelectImage, lmprintf(MSG_165), -1);
+	CreateTooltip(GetDlgItem(hDlg, IDC_EXTENDED_LABEL), lmprintf(MSG_166), 10000);
+	CreateTooltip(GetDlgItem(hDlg, IDC_UEFI_MEDIA_VALIDATION), lmprintf(MSG_167), 10000);
+	CreateTooltip(GetDlgItem(hDlg, IDC_OLD_BIOS_FIXES), lmprintf(MSG_169), -1);
+	CreateTooltip(GetDlgItem(hDlg, IDC_LIST_USB_HDD), lmprintf(MSG_170), -1);
+	CreateTooltip(hStart, lmprintf(MSG_171), -1);
+	CreateTooltip(hPartitionScheme, lmprintf(MSG_163), -1);
+========== EVENT HANDLERS ==========
+			ClearDrives();
+			StopProcessSearch();
+			StrArrayDestroy(&BlockingProcessList);
+			StrArrayDestroy(&ImageList);
+			StrArrayDestroy(&modified_files);
+			DestroyAllTooltips();
+			DestroyWindow(hLogDialog);
+			GetWindowRect(hDlg, &relaunch_rc);
+			DestroyWindow(hDlg);
+			break;
+		case IDC_ABOUT:
+			CreateAboutBox();
+			break;
+		case IDC_LOG:
+			// Place the log Window to the right (or left for RTL) of our dialog on first display
+			if (first_log_display) {
+				GetClientRect(GetDesktopWindow(), &DesktopRect);
+				GetWindowRect(hLogDialog, &DialogRect);
+				nWidth = DialogRect.right - DialogRect.left;
+				nHeight = DialogRect.bottom - DialogRect.top;
+				GetWindowRect(hDlg, &DialogRect);
+				offset = GetSystemMetrics(SM_CXBORDER);
+				if (WindowsVersion.Version >= WINDOWS_10) {
+					// See https://stackoverflow.com/a/42491227/1069307
+					// I agree with Stephen Hazel: Whoever at Microsoft thought it would be a great idea to
+					// add a *FRIGGING INVISIBLE BORDER* in Windows 10 should face the harshest punishment!
+					// Also calling this API will create DLL sideloading issues through 'dwmapi.dll' so make
+					// sure you delay-load it in your application.
+					DwmGetWindowAttribute(hDlg, DWMWA_EXTENDED_FRAME_BOUNDS, &rc, sizeof(RECT));
+					offset += 2 * (DialogRect.left - rc.left);
+				}
+				if (right_to_left_mode)
+					Point.x = max(DialogRect.left - offset - nWidth, 0);
+				else
+					Point.x = min(DialogRect.right + offset, DesktopRect.right - nWidth);
+
+				Point.y = max(DialogRect.top, DesktopRect.top - nHeight);
+				MoveWindow(hLogDialog, Point.x, Point.y, nWidth, nHeight, FALSE);
+				// The log may have been recentered to fit the screen, in which case, try to shift our main dialog left (or right for RTL)
+				nWidth = DialogRect.right - DialogRect.left;
+				nHeight = DialogRect.bottom - DialogRect.top;
+				if (right_to_left_mode) {
+					Point.x = DialogRect.left;
+					GetWindowRect(hLogDialog, &DialogRect);
+					Point.x = max(Point.x, DialogRect.right - DialogRect.left + offset);
+				} else {
+					Point.x = max((DialogRect.left<0)?DialogRect.left:0, Point.x - offset - nWidth);
+				}
+				MoveWindow(hDlg, Point.x, Point.y, nWidth, nHeight, TRUE);
+				first_log_display = FALSE;
+			}
+			// Display the log Window
+			log_displayed = !log_displayed;
+			// Set focus on the start button
+			SendMessage(hMainDialog, WM_NEXTDLGCTL, (WPARAM)FALSE, 0);
+			SendMessage(hMainDialog, WM_NEXTDLGCTL, (WPARAM)hStart, TRUE);
+			// Must come last for the log window to get focus
+			ShowWindow(hLogDialog, log_displayed?SW_SHOW:SW_HIDE);
+			break;
+		case IDC_ADVANCED_DRIVE_PROPERTIES:
+			advanced_mode_device = !advanced_mode_device;
+			WriteSettingBool(SETTING_ADVANCED_MODE_DEVICE, advanced_mode_device);
+			ToggleAdvancedDeviceOptions(advanced_mode_device);
+			SetBootOptions();
+			boot_type = (int)ComboBox_GetCurItemData(hBootType);
+			EnableControls(TRUE, FALSE);
+			SetFileSystemAndClusterSize(NULL);
+			SendMessage(hMainDialog, WM_COMMAND, (CBN_SELCHANGE_INTERNAL<<16) | IDC_FILE_SYSTEM,
+				ComboBox_GetCurSel(hFileSystem));
+			break;
+		case IDC_ADVANCED_FORMAT_OPTIONS:
+			advanced_mode_format = !advanced_mode_format;
+			WriteSettingBool(SETTING_ADVANCED_MODE_FORMAT, advanced_mode_format);
+			ToggleAdvancedFormatOptions(advanced_mode_format);
+			if (selected_fs == FS_UNKNOWN)
+				selected_fs = (int)ComboBox_GetCurItemData(hFileSystem);
+			SetFileSystemAndClusterSize(NULL);
+			SendMessage(hMainDialog, WM_COMMAND, (CBN_SELCHANGE_INTERNAL << 16) | IDC_FILE_SYSTEM,
+				ComboBox_GetCurSel(hFileSystem));
+			break;
+		case IDC_LABEL:
+			if (HIWORD(wParam) == EN_CHANGE) {
+				// We will get EN_CHANGE when we change the label automatically, so we need to detect that
+				if (!app_changed_label)
+					user_changed_label = TRUE;
+				app_changed_label = FALSE;
+			}
+			break;
+		case IDC_DEVICE:
+			if (HIWORD(wParam) != CBN_SELCHANGE)
+				break;
+			nb_devices = ComboBox_GetCount(hDeviceList);
+			PrintStatusDebug(0, (nb_devices == 1) ? MSG_208 : MSG_209, nb_devices);
+			PopulateProperties();
+			nDeviceIndex = ComboBox_GetCurSel(hDeviceList);
+			DeviceNum = (nDeviceIndex == CB_ERR) ? 0 : (DWORD)ComboBox_GetItemData(hDeviceList, nDeviceIndex);
+			SendMessage(hMainDialog, WM_COMMAND, (CBN_SELCHANGE_INTERNAL << 16) | IDC_FILE_SYSTEM,
+				ComboBox_GetCurSel(hFileSystem));
+			if (nb_devices == 0) {
+				// No need to run the process search if no device is selected
+				StopProcessSearch();
+			} else if (!StartProcessSearch() || !SetProcessSearch(DeviceNum)) {
+				uprintf("Failed to start conflicting process search");
+				StopProcessSearch();
+			}
+			break;
+		case IDC_IMAGE_OPTION:
+			if (HIWORD(wParam) != CBN_SELCHANGE)
+				break;
+			SetFileSystemAndClusterSize(NULL);
+			imop_win_sel = ComboBox_GetCurSel(hImageOption);
+========== DIALOG PROCEDURE ==========
+			// If you insert a blank card, notifications will not be sent... :(
+			ulRegister = SHChangeNotifyRegister(hDlg, 0x0001 | 0x0002 | 0x8000,
+				SHCNE_MEDIAINSERTED | SHCNE_MEDIAREMOVED, UM_MEDIA_CHANGE, 1, &NotifyEntry);
+		}
+		// Bring our Window on top. We have to go through all *THREE* of these, or Far Manager hides our window :(
+		SetWindowPos(hMainDialog, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
+		SetWindowPos(hMainDialog, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
+		SetWindowPos(hMainDialog, HWND_TOP, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
+
+		// Set 'START' as the selected button if it's enabled, otherwise use 'SELECT', instead
+		SendMessage(hDlg, WM_NEXTDLGCTL, (WPARAM)(IsWindowEnabled(hStart) ? hStart : hSelectImage), TRUE);
+
+#if defined(ALPHA)
+		// Add a VERY ANNOYING popup for Alpha releases, so that people don't start redistributing them
+		MessageBoxA(NULL, "This is an Alpha version of " APPLICATION_NAME " - It is meant to be used for "
+			"testing ONLY and should NOT be distributed as a release.", "ALPHA VERSION", MB_ICONINFORMATION);
+#elif defined(TEST)
+		// Same thing for Test releases
+		MessageBoxA(NULL, "This is a Test version of " APPLICATION_NAME " - It is meant to be used for "
+			"testing ONLY and should NOT be distributed as a release.", "TEST VERSION", MB_ICONINFORMATION);
+#endif
+		SetDarkModeForChild(hDlg);
+		SubclassStatusBar(hStatus);
+		SetHyperLinkFont(GetDlgItem(hDlg, IDS_CSM_HELP_TXT), (HDC)wParam, &hHyperlinkFont, FALSE);
+		// Let's not take any risk: Ask Windows to redraw the whole dialog before we exit init
+		RedrawWindow(hMainDialog, NULL, NULL, RDW_ALLCHILDREN | RDW_UPDATENOW);
+		InvalidateRect(hMainDialog, NULL, TRUE);
+
+		return (INT_PTR)FALSE;
+
+	case WM_DRAWITEM:
+		// The things one must do to get an ellipsis and text alignment on the status bar...
+		if (wParam == IDC_STATUS) {
+			pDI = (DRAWITEMSTRUCT*)lParam;
+			if (WindowsVersion.Version >= WINDOWS_10)
+				pDI->rcItem.top += (int)(1.0f * fScale);
+			else if (fScale >= 1.49f)
+				pDI->rcItem.top -= (int)(1.5f * fScale);
+			pDI->rcItem.left += (int)(4.0f * fScale);
+			SetBkMode(pDI->hDC, TRANSPARENT);
+			switch (pDI->itemID) {
+			case SB_SECTION_LEFT:
+				SetTextColor(pDI->hDC, is_darkmode_enabled ? DARKMODE_NORMAL_TEXT_COLOR : GetSysColor(COLOR_BTNTEXT));
+				DrawTextExU(pDI->hDC, szStatusMessage, -1, &pDI->rcItem,
+					DT_LEFT | DT_END_ELLIPSIS | DT_PATH_ELLIPSIS, NULL);
+				return (INT_PTR)TRUE;
+			case SB_SECTION_RIGHT:
+				SetTextColor(pDI->hDC, is_darkmode_enabled ? DARKMODE_DISABLED_TEXT_COLOR : GetSysColor(COLOR_3DSHADOW));
+				DrawTextExA(pDI->hDC, szTimer, -1, &pDI->rcItem, DT_LEFT, NULL);
+				return (INT_PTR)TRUE;
+			}
+		}
+		break;
+
+	case WM_PAINT:
+		hDC = BeginPaint(hDlg, &ps);
+		OnPaint(hDC);
+		EndPaint(hDlg, &ps);
+		break;
+
+	case WM_CTLCOLORSTATIC:
+		if ((HWND)lParam != GetDlgItem(hDlg, IDS_CSM_HELP_TXT))
+			return FALSE;
+		SetBkMode((HDC)wParam, TRANSPARENT);
+		SelectObject((HDC)wParam, hHyperlinkFont);
+		SetTextColor((HDC)wParam, TOOLBAR_ICON_COLOR);
+		return (INT_PTR)GetSysColorBrush(COLOR_BTNFACE);
+
+	case WM_DESTROY:
+		safe_destroy_imagelist_from_toolbar(hSaveToolbar);
+		safe_destroy_imagelist_from_toolbar(hHashToolbar);
+		safe_destroy_imagelist_from_toolbar(hMultiToolbar);
+		break;
+
+	case WM_NCDESTROY:
+		safe_delete_object(hHyperlinkFont);
+		safe_delete_object(hInfoFont);
+		safe_delete_object(hSectionHeaderFont);
+		safe_destroy_imagelist(hUpImageList);
+		safe_destroy_imagelist(hDownImageList);
+		safe_destroy_icon(hSmallIcon);
+		safe_destroy_icon(hBigIcon);
+		break;
+
+	case WM_NOTIFY:
+		switch (((LPNMHDR)lParam)->code) {
+		case TTN_GETDISPINFO:
+			lpttt = (LPTOOLTIPTEXT)lParam;
+			switch (lpttt->hdr.idFrom) {
+			case IDC_ABOUT:
+				utf8_to_wchar_no_alloc(lmprintf(MSG_302), wtooltip, ARRAYSIZE(wtooltip));
+========== DARKMODE ==========
+	b = LinearValue((double)GetBValue(clr));
+	luminance = (0.2126 * r) + (0.7152 * g) + (0.0722 * b);
+	lightness = (luminance <= 216.0 / 24389.0) ?
+		(luminance * 24389.0 / 27.0) :
+		((pow(luminance, 1.0 / 3.0) * 116.0) - 16.0);
+	return lightness;
+}
+
+BOOL InitAccentColor(void)
+{
+        color_accent = DARKMODE_TOOLBAR_ICON_COLOR;
+        return TRUE;
+}
+
+// Burnr uses monocolour icons, so changing colour is easy
+BOOL ChangeIconColor(HICON* hIcon, COLORREF new_color)
+{
+	HDC hdcScreen = NULL, hdcBitmap = NULL;
+	HBITMAP hbm = NULL;
+	BITMAP bmp = { 0 };
+	ICONINFO ii;
+	HICON hIconNew = NULL;
+	RGBQUAD* pixels = NULL;
+
+	if (!*hIcon || !is_darkmode_enabled)
+		return FALSE;
+#pragma once
+
+// Progress bar colors
+#define PROGRESS_BAR_NORMAL_TEXT_COLOR				RGB(0x00, 0x00, 0x00)
+#define PROGRESS_BAR_INVERTED_TEXT_COLOR			RGB(0xFF, 0xFF, 0xFF)
+#define PROGRESS_BAR_BACKGROUND_COLOR				RGB(0xE6, 0xE6, 0xE6)
+#define PROGRESS_BAR_BOX_COLOR						RGB(0xBC, 0xBC, 0xBC)
+#define PROGRESS_BAR_NORMAL_COLOR					RGB(0x06, 0xB0, 0x25)
+#define PROGRESS_BAR_PAUSED_COLOR					RGB(0xDA, 0xCB, 0x26)
+#define PROGRESS_BAR_ERROR_COLOR					RGB(0xDA, 0x26, 0x26)
+
+// Toolbar icons main color
+#define TOOLBAR_ICON_COLOR							RGB(0x29, 0x80, 0xB9)
+
+// Burnr Dark Mode Colors
+#define DARKMODE_TOOLBAR_ICON_COLOR              RGB(0x3D, 0xDC, 0x97)
+#define DARKMODE_NORMAL_TEXT_COLOR               RGB(0xE8, 0xEA, 0xED)
+#define DARKMODE_DISABLED_TEXT_COLOR             RGB(0x8B, 0x91, 0x9C)
+#define DARKMODE_NORMAL_DIALOG_BACKGROUND_COLOR  RGB(0x16, 0x18, 0x1D)
+#define DARKMODE_NORMAL_CONTROL_BACKGROUND_COLOR RGB(0x1C, 0x1F, 0x25)
+#define DARKMODE_HOT_CONTROL_BACKGROUND_COLOR    RGB(0x2A, 0x2E, 0x36)
+#define DARKMODE_NORMAL_CONTROL_EDGE_COLOR       RGB(0x2A, 0x2E, 0x36)
+#define DARKMODE_HOT_CONTROL_EDGE_COLOR          RGB(0x3D, 0xDC, 0x97)
+
+// Toolbar default style
+#define TOOLBAR_STYLE						( WS_CHILD | WS_TABSTOP | WS_VISIBLE | \
+											  WS_CLIPSIBLINGS | WS_CLIPCHILDREN  | \
+											  CCS_NOPARENTALIGN | CCS_NODIVIDER  | \
+											  TBSTYLE_FLAT | TBSTYLE_BUTTON      | \
+											  TBSTYLE_AUTOSIZE | TBSTYLE_LIST    | \
+											  TBSTYLE_TOOLTIPS )
+========== MOCKUP ==========
+Not found
+========== ICON ==========
+res/Burnr.ico: MS Windows icon resource - 1 icon, 64x64, 32 bits/pixel

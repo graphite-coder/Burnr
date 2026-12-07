@@ -1,0 +1,13 @@
+Burnr QA status
+===============
+
+Source-level changes in this build:
+- Adds the GPT/MBR partition-scheme selector to Write Settings and applies it through the existing native main-dialog control.
+- Uses combo item data as the preferred selection key, with text fallback for legacy entries.
+- Keeps the settings selector disabled when the native partition selector is unavailable.
+
+Validation:
+- Source archive inspected.
+- Windows build NOT verified in this environment: the MinGW delay-import library build stops because dlltool is not installed.
+- No destructive USB write or hardware test was performed.
+- Treat this as a development source package, not a release-ready executable.
